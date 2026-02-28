@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ByteBooks - Your Digital Library Awaits</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header: Contains site branding and main navigation -->
+    <header>
+        <nav class="navbar">
+            <div class="nav-brand">ByteBooks</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#books">Books</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main content: Contains all primary page content -->
+    <main>
+        <!-- Hero section: Welcome message and call-to-action -->
+        <section class="hero">
+            <h1>Welcome to ByteBooks</h1>
+            <p class="tagline">Your Digital Library Awaits</p>
+            <button id="theme-toggle" class="btn">Toggle Theme</button>
+        </section>
+
+        <!-- Featured books section: Displays highlighted books -->
+        <section class="featured-books">
+            <h2 class="section-title">Featured Books</h2>
+            <div class="books-grid">
+                <!-- Book card 1: The JavaScript Way -->
+                <article class="book-card">
+                    <div class="book-cover" style="background-color: #3b82f6;"></div>
+                    <div class="book-info">
+                        <h3 class="book-title">The JavaScript Way</h3>
+                        <p class="book-author">by Baptiste Pesquet</p>
+                        <p class="book-price">$29.99</p>
+                    </div>
+                </article>
+
+                <!-- Book card 2: Clean Code -->
+                <article class="book-card">
+                    <div class="book-cover" style="background-color: #8b5cf6;"></div>
+                    <div class="book-info">
+                        <h3 class="book-title">Clean Code</h3>
+                        <p class="book-author">by Robert C. Martin</p>
+                        <p class="book-price">$44.95</p>
+                    </div>
+                </article>
+
+                <!-- Book card 3: Design Patterns -->
+                <article class="book-card">
+                    <div class="book-cover" style="background-color: #ec4899;"></div>
+                    <div class="book-info">
+                        <h3 class="book-title">Design Patterns</h3>
+                        <p class="book-author">by Gang of Four</p>
+                        <p class="book-price">$54.99</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer: Copyright and site information -->
+    <footer>
+        <p>&copy; 2024 ByteBooks. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript: Theme toggle functionality -->
+    <script>
+        // Get the theme toggle button element
+        const themeToggle = document.getElementById('theme-toggle');
+
+        // Add click event listener to toggle dark mode
+        themeToggle.addEventListener('click', function() {
+            // Toggle the 'dark-mode' class on the body element
+            // This switches between light and dark themes
+            document.body.classList.toggle('dark-mode');
+        });
+    </script>
+</body>
+</html>

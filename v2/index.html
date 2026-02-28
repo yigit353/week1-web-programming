@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ByteBooks - Your Digital Library Awaits</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header: Contains site branding and main navigation -->
+    <header>
+        <nav class="navbar">
+            <div class="nav-brand">ByteBooks</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#books">Books</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main content: Contains all primary page content -->
+    <main>
+        <!-- Hero section: Welcome message and call-to-action -->
+        <section class="hero">
+            <h1>Welcome to ByteBooks</h1>
+            <p class="tagline">Your Digital Library Awaits</p>
+            <button id="theme-toggle" class="btn">Toggle Theme</button>
+        </section>
+
+        <!-- Featured books section: Displays highlighted books -->
+        <section class="featured-books">
+            <h2 class="section-title">Featured Books</h2>
+
+            <!-- Live book counter: updates whenever books are added or removed -->
+            <p id="book-counter" class="book-counter">Total Books: 3</p>
+
+            <div class="books-grid">
+                <!-- Book card 1: The JavaScript Way -->
+                <article class="book-card">
+                    <button class="remove-btn" aria-label="Remove book">Remove</button>
+                    <div class="book-cover" style="background-color: #3b82f6;"></div>
+                    <div class="book-info">
+                        <h3 class="book-title">The JavaScript Way</h3>
+                        <p class="book-author">by Baptiste Pesquet</p>
+                        <p class="book-price">$29.99</p>
+                    </div>
+                </article>
+
+                <!-- Book card 2: Clean Code -->
+                <article class="book-card">
+                    <button class="remove-btn" aria-label="Remove book">Remove</button>
+                    <div class="book-cover" style="background-color: #8b5cf6;"></div>
+                    <div class="book-info">
+                        <h3 class="book-title">Clean Code</h3>
+                        <p class="book-author">by Robert C. Martin</p>
+                        <p class="book-price">$44.95</p>
+                    </div>
+                </article>
+
+                <!-- Book card 3: Design Patterns -->
+                <article class="book-card">
+                    <button class="remove-btn" aria-label="Remove book">Remove</button>
+                    <div class="book-cover" style="background-color: #ec4899;"></div>
+                    <div class="book-info">
+                        <h3 class="book-title">Design Patterns</h3>
+                        <p class="book-author">by Gang of Four</p>
+                        <p class="book-price">$54.99</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Submit a Book section: Allows users to add new books via a form -->
+        <section class="submit-book">
+            <h2 class="section-title">Add Your Book</h2>
+            <form id="add-book-form" class="book-form" novalidate>
+                <div class="form-group">
+                    <label for="book-title-input">Book Title</label>
+                    <input
+                        type="text"
+                        id="book-title-input"
+                        name="title"
+                        placeholder="Enter book title"
+                        required
+                    >
+                </div>
+                <div class="form-group">
+                    <label for="book-author-input">Author</label>
+                    <input
+                        type="text"
+                        id="book-author-input"
+                        name="author"
+                        placeholder="Enter author name"
+                        required
+                    >
+                </div>
+                <div class="form-group">
+                    <label for="book-price-input">Price</label>
+                    <input
+                        type="number"
+                        id="book-price-input"
+                        name="price"
+                        min="0"
+                        step="0.01"
+                        placeholder="0.00"
+                        required
+                    >
+                </div>
+                <div class="form-group">
+                    <label for="book-genre-input">Genre</label>
+                    <select id="book-genre-input" name="genre">
+                        <option value="Fiction">Fiction</option>
+                        <option value="Non-Fiction">Non-Fiction</option>
+                        <option value="Sci-Fi">Sci-Fi</option>
+                        <option value="Mystery">Mystery</option>
+                        <option value="Romance">Romance</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn submit-btn">Add Book</button>
+            </form>
+        </section>
+    </main>
+
+    <!-- Footer: Copyright and site information -->
+    <footer>
+        <p>&copy; 2024 ByteBooks. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript: Theme toggle and DOM manipulation features -->
+    <script>
+        /*
+         * This demonstrates manual DOM manipulation - the foundation of what React
+         * and Vue automate. Notice how we have to manually create elements, set
+         * properties, handle events, and update the counter. Frameworks handle this
+         * declaratively.
+         *
+         * Key concepts shown here:
+         * - preventDefault(): stops the browser's built-in form submission so we
+         *   can handle data ourselves with JavaScript instead of sending it to a server.
+         * - createElement / appendChild: the low-level API for building UI nodes.
+         *   React's JSX compiles down to these exact calls under the hood.
+         * - Event delegation: attaching one listener to a parent rather than many
+         *   listeners to individual children - more memory-efficient and works for
+         *   elements added after page load.
+         * - Manual counter updates: every state change (add/remove book) requires us
+         *   to remember to call updateCounter(). React/Vue track this automatically
+         *   via their reactivity systems, eliminating this class of bugs entirely.
+         * - Why this is tedious: three separate concerns (data, DOM, events) are
+         *   tangled together. One misplaced appendChild or forgotten counter update
+         *   breaks the UI silently. Frameworks enforce a clean separation and give
+         *   you a single source of truth.
+         */
+
+        // ---------------------------------------------------------------
+        // Theme toggle
+        // Reads the current body class and flips it. CSS transitions in
+        // styles.css handle the smooth color change automatically.
+        // ---------------------------------------------------------------
+        const themeToggle = document.getElementById('theme-toggle');
+
+        // Add click event listener to toggle dark mode
+        themeToggle.addEventListener('click', function() {
+            // Toggle the 'dark-mode' class on the body element
+            // This switches between light and dark themes
+            document.body.classList.toggle('dark-mode');
+        });
+
+        // ---------------------------------------------------------------
+        // Book counter
+        // A simple function that counts the current .book-card nodes in
+        // the grid and writes the number to the counter element.
+        // Every add/remove operation must call this - frameworks would
+        // derive this value reactively without the explicit call.
+        // ---------------------------------------------------------------
+        function updateCounter() {
+            const grid = document.querySelector('.books-grid');
+            const count = grid.querySelectorAll('.book-card').length;
+            document.getElementById('book-counter').textContent = 'Total Books: ' + count;
+        }
+
+        // ---------------------------------------------------------------
+        // Cover color palette
+        // A predefined set of colors used to give each new book card a
+        // distinct cover color. We cycle through them using the modulo
+        // operator so we never go out of bounds.
+        // ---------------------------------------------------------------
+        const coverColors = [
+            '#10b981', // emerald
+            '#f59e0b', // amber
+            '#6366f1', // indigo
+            '#ef4444', // red
+            '#14b8a6', // teal
+            '#f97316', // orange
+            '#a855f7', // purple
+            '#0ea5e9', // sky blue
+        ];
+        let colorIndex = 0;
+
+        // ---------------------------------------------------------------
+        // createBookCard(title, author, price, genre)
+        // Builds a complete book card DOM node and returns it.
+        //
+        // This is the manual equivalent of a React component - but here
+        // we must imperatively construct every element and wire every
+        // event listener by hand. In React you would write JSX and the
+        // framework would diff the virtual DOM and update only what changed.
+        // ---------------------------------------------------------------
+        function createBookCard(title, author, price, genre) {
+            // createElement creates a new DOM node of the given tag type.
+            // It exists in memory but is NOT part of the page yet.
+            const card = document.createElement('article');
+            card.classList.add('book-card', 'fade-in');
+
+            // Remove button - positioned absolutely in the top-right corner
+            // via CSS. We wire the click handler here at creation time.
+            const removeBtn = document.createElement('button');
+            removeBtn.classList.add('remove-btn');
+            removeBtn.textContent = 'Remove';
+            removeBtn.setAttribute('aria-label', 'Remove book');
+
+            // Clicking Remove: add a fade-out class so CSS animates opacity
+            // to 0, then after the animation completes (300 ms) we remove
+            // the node from the DOM and update the counter.
+            removeBtn.addEventListener('click', function() {
+                card.classList.add('fade-out');
+                setTimeout(function() {
+                    card.remove();
+                    updateCounter();
+                }, 300);
+            });
+
+            // Book cover: a colored div that acts as a visual placeholder.
+            // We pick from the palette using modulo so colors cycle evenly.
+            const cover = document.createElement('div');
+            cover.classList.add('book-cover');
+            cover.style.backgroundColor = coverColors[colorIndex % coverColors.length];
+            colorIndex++;
+
+            // Book info block - mirrors the structure of the static cards above.
+            const info = document.createElement('div');
+            info.classList.add('book-info');
+
+            const titleEl = document.createElement('h3');
+            titleEl.classList.add('book-title');
+            titleEl.textContent = title;
+
+            const authorEl = document.createElement('p');
+            authorEl.classList.add('book-author');
+            // Prefix "by" to match the existing card style
+            authorEl.textContent = 'by ' + author;
+
+            const priceEl = document.createElement('p');
+            priceEl.classList.add('book-price');
+            // Format to two decimal places and prefix "$"
+            priceEl.textContent = '$' + parseFloat(price).toFixed(2);
+
+            const genreEl = document.createElement('p');
+            genreEl.classList.add('book-genre');
+            genreEl.textContent = genre;
+
+            // appendChild inserts a node as the last child of the parent.
+            // Order matters - DOM insertion is sequential, not declarative.
+            info.appendChild(titleEl);
+            info.appendChild(authorEl);
+            info.appendChild(priceEl);
+            info.appendChild(genreEl);
+
+            card.appendChild(removeBtn);
+            card.appendChild(cover);
+            card.appendChild(info);
+
+            return card;
+        }
+
+        // ---------------------------------------------------------------
+        // Event delegation for static Remove buttons
+        // Instead of attaching one listener per card (which would need to
+        // be done again for every dynamically created card), we attach a
+        // single listener to the grid. When a click bubbles up from a
+        // remove-btn inside a .book-card, we handle it here.
+        //
+        // Note: Dynamically added cards attach their own listeners inside
+        // createBookCard() to keep that logic self-contained for clarity.
+        // ---------------------------------------------------------------
+        const booksGrid = document.querySelector('.books-grid');
+
+        booksGrid.addEventListener('click', function(event) {
+            // event.target is the exact element that was clicked.
+            // We check if it has the remove-btn class and that its parent
+            // is a .book-card (so we don't accidentally match something else).
+            if (event.target.classList.contains('remove-btn')) {
+                const card = event.target.closest('.book-card');
+                if (card) {
+                    card.classList.add('fade-out');
+                    // Wait for the CSS transition to finish before removing
+                    // the node, so the user sees the smooth disappearance.
+                    setTimeout(function() {
+                        card.remove();
+                        updateCounter();
+                    }, 300);
+                }
+            }
+        });
+
+        // ---------------------------------------------------------------
+        // Form submission handler
+        // preventDefault() is the critical first step: it stops the browser
+        // from performing its default action (submitting the form data as an
+        // HTTP request and reloading the page). Without it, our JavaScript
+        // code below would never run because the page would refresh.
+        // ---------------------------------------------------------------
+        const form = document.getElementById('add-book-form');
+
+        form.addEventListener('submit', function(event) {
+            // Stop the browser from reloading the page on form submit.
+            // This is essential for single-page-style behavior.
+            event.preventDefault();
+
+            // Read values from each form field. .trim() removes leading/
+            // trailing whitespace so "  " is treated the same as "".
+            const title = document.getElementById('book-title-input').value.trim();
+            const author = document.getElementById('book-author-input').value.trim();
+            const price = document.getElementById('book-price-input').value.trim();
+            const genre = document.getElementById('book-genre-input').value;
+
+            // Validate required fields. The select always has a value, so we
+            // only need to check the three text/number inputs.
+            if (!title || !author || !price) {
+                alert('Please fill in all fields');
+                return; // Stop here - do not add the card
+            }
+
+            // All fields valid: build the card node, insert it into the grid,
+            // update the counter, and reset the form for the next entry.
+            const newCard = createBookCard(title, author, price, genre);
+            booksGrid.appendChild(newCard);
+
+            updateCounter();
+
+            // Clear all form inputs so the user can immediately add another book.
+            form.reset();
+        });
+    </script>
+</body>
+</html>
